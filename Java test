@@ -1,0 +1,32 @@
+package Dp;
+
+public class Practice4 {
+    public static int countWays(int n, int[] blocked) {
+        boolean[] isBlocked = new boolean[n + 1];
+
+        for (int floor : blocked) {
+            if (floor >= 0 && floor <= n) {
+                isBlocked[floor] = true;
+            }
+        }
+        int[] dp = new int[n + 1];
+        dp[0] = 1;
+        for (int i = 1; i <= n; i++) {
+            if (isBlocked[i]) {
+                dp[i] = 0;
+            } else {
+                int oneStep = dp[i - 1];
+                int twoSteps = (i >= 2) ? dp[i - 2] : 0;
+                dp[i] = oneStep + twoSteps;
+            }
+        }
+        return dp[n];
+    }
+    public static void main(String[] args) {
+
+        int n = 6;
+        int[] blocked = {2, 4};
+
+        System.out.println(countWays(n, blocked));
+    }
+}
